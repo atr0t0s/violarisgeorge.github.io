@@ -1,14 +1,11 @@
 ---
 layout: default
 title: Ask
+head_title: "Ask me anything"
+lede: "AI-powered answers about my work, projects, and background. Powered by Cloudflare Workers AI."
 ---
 
 <section class="ask-page">
-  <div class="ask-header">
-    <h1>Ask me anything</h1>
-    <p class="ask-tagline">AI-powered answers about my work, projects, and background. Powered by Cloudflare Workers AI.</p>
-  </div>
-
   <div class="ask-chat" id="ask-chat">
     <div class="ask-messages" id="ask-messages">
       <div class="ask-msg ask-msg--ai">
@@ -23,4 +20,4 @@ title: Ask
   </div>
 </section>
 
-<script src="{{ '/assets/js/ask.js?v=2' | relative_url }}" defer></script>
+<script src="{{ '/assets/js/ask.js?v=4' | relative_url }}" defer></script>

@@ -5,7 +5,6 @@ date: 2026-02-24
 comments: true
 ---
 
-## Designing a Memory Layer for AI Agents
 
 AI agents have a memory problem. Not the kind where they forget a fact mid-conversation, most models handle that fine within a session. The real problem is what happens between sessions. You close the chat, and everything's gone. Every preference the user stated, every decision that was made, every piece of context accumulated over days or weeks, all of it evaporates.
 

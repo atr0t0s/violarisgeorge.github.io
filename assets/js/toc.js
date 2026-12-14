@@ -30,9 +30,12 @@
 
   nav.appendChild(list);
 
-  // Insert after .article-meta if it exists, otherwise at the top
+  // Prefer the layout's side rail; otherwise insert after .article-meta, or at the top
+  var rail = document.getElementById('toc-rail');
   var meta = article.querySelector('.article-meta');
-  if (meta && meta.nextSibling) {
+  if (rail) {
+    rail.appendChild(nav);
+  } else if (meta && meta.nextSibling) {
     article.insertBefore(nav, meta.nextSibling);
   } else {
     article.insertBefore(nav, article.firstChild);

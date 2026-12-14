@@ -3,7 +3,6 @@ layout: default
 title: Uses
 ---
 
-# Uses
 
 Tools and setup I use daily. Last updated March 2026.
 

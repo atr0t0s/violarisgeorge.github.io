@@ -3,7 +3,6 @@ layout: default
 title: Lab
 ---
 
-## Lab
 
 Architecture decisions from production systems. No proprietary code -- just the problem, the options, what I picked, and what happened.
 

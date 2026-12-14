@@ -5,7 +5,6 @@ date: 2026-02-24
 comments: true
 ---
 
-## From Reinforcement Learning to LLM Tool-Calling
 
 I built a PPO reinforcement learning agent to trade equities. Full setup: custom Gymnasium environment, observation space packed with OHLCV data and technical indicators (RSI, MACD, Bollinger Bands, a few volume-weighted metrics), action space of buy/hold/sell with position sizing. I imported PyTorch and stable-baselines3, wired up the policy network, and got it training against historical price data. The model would observe a rolling window of market state and learn to take actions that maximized a reward signal tied to portfolio returns.
 

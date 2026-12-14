@@ -1,0 +1,46 @@
+{
+  "root": "~/Projects/gv",
+  "author": "George Violaris",
+  "named": [
+    {
+      "dir": "songbook-app",
+      "name": "manychords",
+      "org": "elicon",
+      "public": false
+    },
+    {
+      "dir": "sudobang",
+      "name": "sudobang",
+      "org": "elicon",
+      "public": false
+    },
+    {
+      "dir": "elicon",
+      "name": "elicon",
+      "org": "elicon",
+      "public": false
+    },
+    {
+      "dir": "vio-framework",
+      "name": "vio",
+      "org": "open-source",
+      "public": true
+    },
+    {
+      "dir": "smallwork",
+      "name": "smallwork",
+      "org": "open-source",
+      "public": true
+    },
+    {
+      "dir": "obsitui",
+      "name": "obsitui",
+      "org": "open-source",
+      "public": true
+    }
+  ],
+  "public_names": [
+    "violaris.org",
+    "violarisgeorge.github.io"
+  ]
+}

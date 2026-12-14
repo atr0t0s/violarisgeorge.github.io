@@ -5,7 +5,6 @@ date: 2026-02-25
 comments: true
 ---
 
-## Building a Frontend Framework for AI Agents
 
 [Vio](https://github.com/atr0t0s/vio) is a frontend framework where components are pure data structures, state is immutable, and everything is observable. It's designed for AI agents to author, introspect, and control web applications programmatically.
 

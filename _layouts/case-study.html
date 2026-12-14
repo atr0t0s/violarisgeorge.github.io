@@ -1,21 +1,18 @@
 ---
 layout: default
 ---
-<article class="case-study">
-  <header class="case-study-hero">
-    <h1>{{ page.title }}</h1>
-    <p class="case-study-pitch">{{ page.pitch }}</p>
-    <div class="hero-links">
-      {% if page.github %}<a href="{{ page.github }}" class="hero-link">GitHub</a>{% endif %}
-      {% if page.lab %}<a href="{{ page.lab }}" class="hero-link">Lab Article</a>{% endif %}
+{% include console/page-head.html title=page.title lede=page.pitch %}
+<div class="article-wrap">
+  <article class="case-study prose">
+    {%- if page.github or page.lab %}
+    <div class="article-meta">
+      {% if page.github %}<a class="dlink" href="{{ page.github }}">[github]</a>{% endif %}
+      {% if page.lab %}<a class="dlink" href="{{ page.lab }}">[lab article]</a>{% endif %}
     </div>
-  </header>
-  {% if page.demo %}
-  <div class="demo-embed">
-    <img src="{{ page.demo | relative_url }}" alt="Demo of {{ page.title }}" loading="lazy">
-  </div>
-  {% endif %}
-  <div class="case-study-content">
+    {%- endif %}
+    {% if page.demo %}
+    <figure class="demo-embed"><img src="{{ page.demo | relative_url }}" alt="Demo of {{ page.title }}" loading="lazy"></figure>
+    {% endif %}
     {{ content }}
-  </div>
-</article>
+  </article>
+</div>

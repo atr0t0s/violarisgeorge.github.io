@@ -1,0 +1,51 @@
+---
+layout: default
+---
+{%- assign now = site.data.now -%}
+{%- capture stamp -%}last write <b>{{ now.last_modified | date: "%Y-%m-%d" }}</b><br>source <b>now.md</b>{%- endcapture -%}
+{% include console/page-head.html title="Now" cmd="cat now.md" lede=now.intro stamp=stamp %}
+
+<div class="split">
+  <div class="split-main">
+    <section>
+      <div class="sec-h"><span><span class="n">01</span><b>working on</b></span><span>{{ site.data.projects | size }} processes</span></div>
+      {%- for o in site.data.orgs %}
+      {%- assign ps = site.data.projects | where: "org", o.id %}
+      <div class="grp" data-org="{{ o.id }}">
+        <div class="grp-org"><span>~/</span>{{ o.id }}<small>{{ ps | size }} {{ o.noun }}</small></div>
+        <div class="grp-rows">
+          {%- for p in ps %}
+          {% include console/project-card.html p=p variant="row" %}
+          {%- endfor %}
+        </div>
+      </div>
+      {%- endfor %}
+    </section>
+
+    <section>
+      <div class="sec-h"><span><span class="n">02</span><b>reading</b></span><span>queue</span></div>
+      <div class="queue">
+        {%- for r in now.reading %}
+        <div class="qi"><span class="i">r.{{ forloop.index }}</span><div><b>{{ r.title }}</b> <span class="by">· {{ r.author }}</span><p>{{ r.note }}</p></div><span class="tag{% if r.state == 'reading' %} on{% endif %}">{{ r.state }}</span></div>
+        {%- endfor %}
+        <div class="qi"><span class="i">r.{{ now.reading | size | plus: 1 }}</span><div><b>Your recommendation</b><p>{{ now.recommend.note }} <a class="dlink" href="{{ now.recommend.url }}">{{ now.recommend.link_text }} →</a></p></div><span class="tag">open slot</span></div>
+      </div>
+    </section>
+
+    <section>
+      <div class="sec-h"><span><span class="n">03</span><b>thinking about</b></span><span>open threads</span></div>
+      <div class="threads">
+        {%- for t in now.thinking %}
+        <div class="thr" data-thread="{{ forloop.index }}"><span class="i">t.{{ forloop.index }}</span><p>{{ t.lead | markdownify | remove: '<p>' | remove: '</p>' | strip }} <b>{{ t.rest | markdownify | remove: '<p>' | remove: '</p>' | strip }}</b></p></div>
+        {%- endfor %}
+      </div>
+    </section>
+    {{ content }}
+  </div>
+  <aside class="split-rail" aria-label="Activity">
+    <div class="rail-in">
+      {% include console/activity-rail.html variant="now" %}
+    </div>
+  </aside>
+</div>
+<script src="{{ '/assets/js/console/heatmap.js?v=2' | relative_url }}" defer></script>

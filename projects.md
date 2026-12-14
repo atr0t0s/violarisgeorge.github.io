@@ -1,53 +1,44 @@
 ---
 layout: default
 title: Projects
+wide: true
+lede: "What I'm building — products at Elicon and Hatchworks VC, and personal open source."
 ---
 
-# Projects
+<div class="sec-h"><span><b>ps aux</b> · projects</span><span>{{ site.data.projects | size }} processes · {{ site.data.orgs | size }} orgs</span></div>
+<section class="orgs">
+  {%- for o in site.data.orgs %}
+  {%- assign ps = site.data.projects | where: "org", o.id %}
+  <div class="org" data-org="{{ o.id }}">
+    <div class="org-h"><a class="path" href="#{{ o.id }}"><span>~/</span>{{ o.id }}</a><span class="c">{{ ps | size }} {{ o.noun }}</span></div>
+    {%- for p in ps %}
+    {% include console/project-card.html p=p variant="card" %}
+    {%- endfor %}
+  </div>
+  {%- endfor %}
+</section>
 
-What I'm building — personal open source, and products at Hatchworks VC.
+<div class="page-body" markdown="1">
 
-## Open Source
+<section class="wu" markdown="1">
+<h2 class="wu-org" id="elicon"><span>~/</span>elicon <small>Elicon</small></h2>
 
-<div class="featured-grid">
-  <a href="https://smallwork.violaris.org" class="featured-card">
-    <span class="featured-icon">&#9656;</span>
-    <h3>Smallwork</h3>
-    <p>A small footprint full-stack AI framework for PHP. Multi-provider AI gateway, vector search, and RAG built in.</p>
-    <span class="blog-tag">Framework</span>
-  </a>
-  <a href="https://vio.violaris.org" class="featured-card">
-    <span class="featured-icon">&#9656;</span>
-    <h3>Vio</h3>
-    <p>An AI-agent-first frontend framework. ~1,200 lines of TypeScript, no dependencies.</p>
-    <span class="blog-tag">Framework</span>
-  </a>
-  <a href="https://github.com/atr0t0s/obsitui" class="featured-card">
-    <span class="featured-icon">&#9656;</span>
-    <h3>ObsiTUI</h3>
-    <p>Terminal client for Obsidian with vim modal editing and AI-powered RAG search. 301 tests.</p>
-    <span class="blog-tag">Tools</span>
-  </a>
+{% for p in site.data.projects %}{% if p.org == 'elicon' %}
+<div id="{{ p.id }}" class="project-card" markdown="1">
+
+### [{{ p.name }}]({{ p.url }})
+
+{{ p.blurb }}
+
+[Website]({{ p.url }})
+
 </div>
+{% endif %}{% endfor %}
 
-## At Hatchworks VC
+</section>
 
-<div class="featured-grid">
-  <a href="{{ '/projects' | relative_url }}#spectre" class="featured-card">
-    <span class="featured-icon">&#9670;</span>
-    <h3>Spectre.ai</h3>
-    <p>A memory layer for AI agents. Persistent recall across sessions with plugins for Claude Code and OpenCode.</p>
-    <span class="blog-tag">AI</span>
-  </a>
-  <a href="{{ '/projects' | relative_url }}#zeig" class="featured-card">
-    <span class="featured-icon">&#9670;</span>
-    <h3>Zeig.ai</h3>
-    <p>Financial analysis through conversation using multiple LLMs and vision AI.</p>
-    <span class="blog-tag">AI</span> <span class="blog-tag">Finance</span>
-  </a>
-</div>
-
----
+<section class="wu" markdown="1">
+<h2 class="wu-org" id="hatchworks"><span>~/</span>hatchworks <small>Hatchworks VC</small></h2>
 
 <div id="spectre" class="project-card" markdown="1">
 
@@ -61,8 +52,6 @@ A memory layer that gives AI agents persistent recall across sessions. Spectre s
 
 </div>
 
----
-
 <div id="zeig" class="project-card" markdown="1">
 
 ### Zeig.ai
@@ -75,7 +64,10 @@ Financial analysis through conversation using multiple LLMs and vision AI.
 
 </div>
 
----
+</section>
+
+<section class="wu" markdown="1">
+<h2 class="wu-org" id="open-source"><span>~/</span>open-source <small>Open Source</small></h2>
 
 <div class="project-card" markdown="1">
 
@@ -99,8 +91,6 @@ PHP 8.2+. MIT licensed.
 
 </div>
 
----
-
 <div class="project-card" markdown="1">
 
 ### [Vio](https://github.com/atr0t0s/vio)
@@ -123,8 +113,6 @@ I got tired of watching LLMs generate broken JSX, violate hook ordering rules, a
 
 </div>
 
----
-
 <div class="project-card" markdown="1">
 
 ### [ObsiTUI](https://github.com/atr0t0s/obsitui)
@@ -143,5 +131,9 @@ I spend my day in the terminal and my knowledge base lived in Obsidian's Electro
 301 tests. TypeScript.
 
 [Lab article](/lab/obsitui-vim-editor) &#183; [GitHub](https://github.com/atr0t0s/obsitui)
+
+</div>
+
+</section>
 
 </div>

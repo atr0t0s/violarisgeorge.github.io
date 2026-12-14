@@ -14,9 +14,18 @@
 
   // Static actions
   var actions = [
-    { type: 'action', label: 'Toggle theme', desc: 'Light / Dark', icon: '&#9788;', action: function () { document.getElementById('theme-toggle').click(); } },
+    { type: 'action', label: 'Now', desc: '/now/', icon: '&#8250;', action: function () { window.location.href = '/now/'; } },
+    { type: 'action', label: 'Projects', desc: '/projects/', icon: '&#8250;', action: function () { window.location.href = '/projects/'; } },
+    { type: 'action', label: 'Lab', desc: '/lab/', icon: '&#8250;', action: function () { window.location.href = '/lab/'; } },
+    { type: 'action', label: 'Ask my agent', desc: '/ask/', icon: '&#8250;', action: function () { window.location.href = '/ask/'; } },
+    { type: 'action', label: 'Uses', desc: '/uses/', icon: '&#8250;', action: function () { window.location.href = '/uses/'; } },
+    { type: 'action', label: 'Resources', desc: '/resources/', icon: '&#8250;', action: function () { window.location.href = '/resources/'; } },
+    { type: 'action', label: 'Notes', desc: '/notes/', icon: '&#8250;', action: function () { window.location.href = '/notes/'; } },
+    { type: 'action', label: 'News', desc: '/news/', icon: '&#8250;', action: function () { window.location.href = '/news/'; } },
+    { type: 'action', label: 'Newsletter', desc: '/newsletter/', icon: '&#8250;', action: function () { window.location.href = '/newsletter/'; } },
+    { type: 'action', label: 'Resume', desc: '/cv/', icon: '&#8250;', action: function () { window.location.href = '/cv/'; } },
     { type: 'action', label: 'GitHub', desc: 'github.com/atr0t0s', icon: '&#10132;', action: function () { window.open('https://github.com/atr0t0s', '_blank'); } },
-    { type: 'action', label: 'Insights', desc: 'blog.violaris.org', icon: '&#10132;', action: function () { window.open('https://blog.violaris.org', '_blank'); } }
+    { type: 'action', label: 'Insights', desc: 'medium.com/@violaris.org', icon: '&#10132;', action: function () { window.open('https://medium.com/@violaris.org', '_blank'); } }
   ];
 
   // Load search index

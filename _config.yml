@@ -20,3 +20,5 @@ exclude:
   - Gemfile
   - Gemfile.lock
   - worker
+  - scripts
+  - node_modules

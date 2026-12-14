@@ -1,15 +1,13 @@
 ---
 layout: default
 title: Resources
+head_title: Resources
+lede: "A curated library I maintain for myself and anyone else who finds it useful. Heavy on AI, LLMs, crypto, security, and the places where software meets finance."
 ---
 
 <section class="resources-page">
 
-  <header class="resources-header">
-    <h1>Resources</h1>
-    <p class="resources-tagline">A curated library I maintain for myself and anyone else who finds it useful. Heavy on AI, LLMs, crypto, security, and the places where software meets finance.</p>
-    <p class="resources-count"><span id="resource-count">{{ site.data.resources | size }}</span> resources</p>
-  </header>
+  <p class="resources-count"><span id="resource-count">{{ site.data.resources | size }}</span> resources</p>
 
   <div class="resources-controls">
     <input type="text" id="resource-search" class="resource-search" placeholder="Search resources..." autocomplete="off" />

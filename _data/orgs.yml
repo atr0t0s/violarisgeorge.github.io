@@ -1,0 +1,13 @@
+# Display order and labels for project groups.
+- id: elicon
+  label: Elicon
+  path: "~/elicon"
+  noun: running
+- id: hatchworks
+  label: Hatchworks VC
+  path: "~/hatchworks"
+  noun: running
+- id: open-source
+  label: Open Source
+  path: "~/open-source"
+  noun: maintained

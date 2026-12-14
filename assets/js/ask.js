@@ -1,4 +1,13 @@
-(function () {
+// A ?q= question is only sent automatically when the visitor came from this site
+// (the homepage ask bar). From anywhere else it is prefilled and waits for Enter,
+// so a shared link can't make the agent answer on this domain unprompted.
+function autoSubmitAllowed(referrer, origin) {
+  if (!referrer) return false;
+  try { return new URL(referrer).origin === origin; } catch (e) { return false; }
+}
+if (typeof module !== 'undefined' && module.exports) module.exports = { autoSubmitAllowed: autoSubmitAllowed };
+
+if (typeof document !== 'undefined') (function () {
   var WORKER_URL = 'https://violaris-ask.violarisgeorge.workers.dev';
 
   var form = document.getElementById('ask-form');
@@ -185,4 +194,16 @@
         messages.scrollTop = messages.scrollHeight;
       });
   });
+
+  // Arriving from the homepage ask bar (/ask/?q=...): ask that question once.
+  var q = new URLSearchParams(window.location.search).get('q');
+  if (q && q.trim()) {
+    input.value = q.trim().slice(0, 500);
+    if (window.history.replaceState) window.history.replaceState(null, '', window.location.pathname);
+    if (autoSubmitAllowed(document.referrer, window.location.origin)) {
+      form.requestSubmit ? form.requestSubmit() : form.dispatchEvent(new Event('submit', { cancelable: true }));
+    } else {
+      input.focus();
+    }
+  }
 })();

@@ -1,0 +1,20 @@
+featured:
+  - title: The Agentic Development Loop
+    url: https://medium.com/@violaris.org/the-agentic-development-loop-how-i-ship-features-with-claude-code-a14db265379c
+    blurb: "The value of agentic coding isn't speed. It's that it forces you to be explicit about what you'd normally leave implicit."
+  - title: AI Existential Dread and Developer Ego Death
+    url: https://medium.com/codetodeploy/ai-existential-dread-and-developer-ego-death-aef8bfc93214
+    blurb: "I haven't written a line of code in two weeks. The strangest part isn't the realization -- it's that I don't feel anything about it."
+  - title: 1,500 Lines, One Commit
+    url: https://medium.com/@violaris.org/1-500-lines-one-commit-fc7afc3fa6d5
+    blurb: "I built a full custom charting system, then deleted 1,923 lines when TradingView's widget turned out to be simpler and better."
+newsletter:
+  - title: Building AI Products That People Actually Use
+    url: https://open.substack.com/pub/mergeconf/p/building-ai-products-that-people?r=4am0j&utm_campaign=post&utm_medium=web&showWelcomeOnShare=true
+    image: /assets/promos/issue_4.jpg
+  - title: How I Built an AI-Agent-First Frontend Framework
+    url: https://open.substack.com/pub/mergeconf/p/how-i-built-an-ai-agent-first-frontend?r=4am0j&utm_campaign=post&utm_medium=web&showWelcomeOnShare=true
+    image: /assets/promos/vio-nl.jpg
+  - title: Why I Built an AI Framework in PHP
+    url: https://mergeconf.substack.com/p/why-i-built-an-ai-framework-in-php
+    image: /assets/promos/php-ai-framework.jpg

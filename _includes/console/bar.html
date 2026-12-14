@@ -1,0 +1,20 @@
+{%- assign nav = "01|about|/about/,02|insights|/blog/,03|projects|/projects/,04|lab|/lab/,05|now|/now/,06|resume|/cv/" | split: "," -%}
+<header class="bar" id="bar">
+  <a class="bar-id" href="{{ '/' | relative_url }}"><span class="sq" aria-hidden="true"></span>violaris.org</a>
+  <nav class="bar-nav" aria-label="Main">
+    {%- for item in nav -%}
+      {%- assign parts = item | split: "|" -%}
+      {%- assign cur = false -%}
+      {%- if page.url == parts[2] or page.url contains parts[2] -%}{%- assign cur = true -%}{%- endif -%}
+      <a href="{{ parts[2] | relative_url }}"{% if cur %} class="cur" aria-current="page"{% endif %}><span class="k">{{ parts[0] }}</span>{{ parts[1] }}</a>
+    {%- endfor -%}
+  </nav>
+  <div class="bar-rt">
+    {%- if site.data.activity.last_commit %}
+    <span class="bar-commit" data-last-commit="{{ site.data.activity.last_commit }}"><span class="on" aria-hidden="true">●</span> <span class="lbl">last commit</span></span>
+    {%- endif %}
+    <span class="bar-clock" data-clock>NIC --:--:--</span>
+    <button class="bar-kbd" type="button" onclick="window.openCommandPalette && window.openCommandPalette()" aria-label="Search and jump (Cmd+K)"><span class="kbd">⌘K</span></button>
+    <button class="bar-menu" type="button" aria-expanded="false" aria-controls="bar" data-menu>≡ menu</button>
+  </div>
+</header>

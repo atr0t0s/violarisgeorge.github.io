@@ -5,7 +5,6 @@ date: 2026-02-27
 comments: true
 ---
 
-## Building a Full-Stack AI Framework for PHP
 
 Every PHP AI project I've seen starts the same way. You pick a framework — Laravel, Symfony, Slim — then bolt on an HTTP client to talk to OpenAI, write a wrapper to normalize responses, add another wrapper when the client wants Anthropic support, then realize your embeddings pipeline needs a vector database, and suddenly half your codebase is glue code that has nothing to do with your application.
 

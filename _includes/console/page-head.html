@@ -1,0 +1,14 @@
+{%- assign ph_slug = page.url | remove_first: '/' | remove: '.html' | split: '/' | join: '/' -%}
+{%- if ph_slug == '' -%}{%- assign ph_slug = 'index' -%}{%- endif -%}
+<header class="page-head">
+  <div class="page-head-main">
+    <div class="crumb"><i>~</i> {{ include.cmd | default: "cat " | append: "" }}{% unless include.cmd %}{{ ph_slug }}.md{% endunless %}</div>
+    <h1>{{ include.title | default: page.title }}<span class="cur" aria-hidden="true"></span></h1>
+    {%- if include.lede %}
+    <p class="lede">{{ include.lede | markdownify | remove: '<p>' | remove: '</p>' | strip }}</p>
+    {%- endif %}
+  </div>
+  {%- if include.stamp %}
+  <div class="stamp">{{ include.stamp }}</div>
+  {%- endif %}
+</header>

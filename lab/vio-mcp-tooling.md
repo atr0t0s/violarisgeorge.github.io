@@ -5,7 +5,6 @@ date: 2026-02-26
 comments: true
 ---
 
-## From Framework API to Agent Tools with MCP
 
 Configure an MCP server, point Claude at it, and suddenly the agent can inspect component trees, read and set state, dispatch store actions, navigate routes, and replay event history. No browser devtools open. No console. Just tool calls over stdio, and the app responds.
 

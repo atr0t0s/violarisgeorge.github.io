@@ -1,0 +1,15 @@
+<footer class="foot">
+  <span class="foot-path">violaris.org{{ page.url | remove: 'index.html' }}</span>
+  <nav class="foot-links" aria-label="Elsewhere">
+    <a href="https://github.com/atr0t0s">github</a>
+    <a href="https://x.com/atr0t0s">x</a>
+    <a href="https://medium.com/@violaris.org">blog</a>
+    <a href="{{ '/newsletter' | relative_url }}">newsletter</a>
+    <a href="{{ '/uses' | relative_url }}">uses</a>
+    <a href="{{ '/resources' | relative_url }}">resources</a>
+    <a href="{{ '/notes' | relative_url }}">notes</a>
+    <a href="{{ '/news' | relative_url }}">news</a>
+    <a href="{{ '/ask' | relative_url }}">ask</a>
+  </nav>
+  <span class="foot-eof">&copy; {{ 'now' | date: "%Y" }} George Violaris · EOF</span>
+</footer>

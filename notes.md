@@ -1,14 +1,11 @@
 ---
 layout: default
 title: Notes
+head_title: "Notes"
+lede: "Short thoughts, things to remember, ideas to explore."
 ---
 
 <section class="notes-page">
-
-  <header class="notes-header">
-    <h1>Notes</h1>
-    <p class="notes-tagline">Short thoughts, things to remember, ideas to explore.</p>
-  </header>
 
   <div class="notes-filters">
     <div class="filter-pills" id="notes-filters">

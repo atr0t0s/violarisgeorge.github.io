@@ -1,0 +1,58 @@
+# Single source for the homepage, /now and /projects.
+# status: live | building | shipping | oss
+- id: manychords
+  name: Manychords
+  org: elicon
+  status: live
+  url: https://manychords.com
+  domain: manychords.com
+  blurb: "Chords and lyrics for the songs you play, laid out as pages you turn. Imports from photos and PDFs, installs as an app, works offline."
+- id: sudobang
+  name: Sudobang
+  org: elicon
+  status: building
+  url: https://sudobang.com
+  domain: sudobang.com
+  blurb: "Every server, any provider, one dashboard. Posture, patching, verified backups and client billing for technical web agencies."
+- id: zeig
+  name: Zeig.ai
+  org: hatchworks
+  status: live
+  url: https://zeig.ai
+  domain: zeig.ai
+  blurb: "Financial analysis through conversation using multiple LLMs and vision AI."
+  now_blurb: "AI-powered financial analysis platform. Multi-LLM pipelines, vision AI for document parsing, conversational interface over market data. Getting closer to something that genuinely replaces the analyst workflow rather than just augmenting it."
+- id: spectre
+  name: Spectre.ai
+  org: hatchworks
+  status: shipping
+  url: https://spectre.ai
+  domain: spectre.ai
+  blurb: "A memory layer for AI agents. Persistent recall across sessions with plugins for Claude Code and OpenCode."
+  now_blurb: "Persistent memory layer for AI agents. Ships as plugins for Claude Code and OpenCode. The goal is agents that actually remember what happened last session without you having to re-explain everything."
+- id: vio
+  name: Vio
+  org: open-source
+  status: oss
+  url: https://vio.violaris.org
+  repo: atr0t0s/vio
+  lab: /lab/vio-ai-first-framework
+  blurb: "An AI-agent-first frontend framework. ~1,200 lines of TypeScript, no dependencies."
+  now_blurb: "AI-first web framework."
+- id: smallwork
+  name: Smallwork
+  org: open-source
+  status: oss
+  url: https://smallwork.violaris.org
+  repo: atr0t0s/smallwork
+  lab: /lab/smallwork-php-ai-framework
+  blurb: "A small footprint full-stack AI framework for PHP. Multi-provider AI gateway, vector search, and RAG built in."
+  now_blurb: "PHP AI framework."
+- id: obsitui
+  name: ObsiTUI
+  org: open-source
+  status: oss
+  repo: atr0t0s/obsitui
+  lab: /lab/obsitui-vim-editor
+  blurb: "Terminal client for Obsidian with vim modal editing and AI-powered RAG search. 301 tests."
+  now_blurb: "Terminal-based Obsidian client with vim keybindings."

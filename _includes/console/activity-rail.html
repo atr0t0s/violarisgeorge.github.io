@@ -1,0 +1,52 @@
+{%- comment -%} params: variant: home | now. Every panel is omitted when _data/activity.json is missing. {%- endcomment -%}
+{%- assign act = site.data.activity -%}
+{%- if act -%}
+<script type="application/json" id="activity-daily">{{ act.daily | jsonify }}</script>
+<div class="panel">
+  <div class="p-h"><span>commits · 52w</span><span class="on">● real</span></div>
+  <div class="heat-wrap" data-heatmap></div>
+  <div class="stats">
+    <div><b data-count="{{ act.totals.commits }}">{{ act.totals.commits }}</b><span>commits</span></div>
+    <div><b data-count="{{ act.totals.ship_days }}">{{ act.totals.ship_days }}</b><span>ship days</span></div>
+    <div><b data-count="{{ act.totals.peak_day }}">{{ act.totals.peak_day }}</b><span>peak day</span></div>
+  </div>
+</div>
+{%- if include.variant == 'home' %}
+<div class="panel">
+  <div class="p-h"><span>repos · 30d</span><span>git</span></div>
+  <div class="repos">
+    {%- for r in act.repos %}
+    <div class="repo"><span class="d{% if r.commits_30d == 0 %} idle{% endif %}" aria-hidden="true"></span><span class="nm">{{ r.name }} <span class="org">~/{{ r.org }}</span></span><span class="m">{{ r.commits_30d }} commits</span></div>
+    {%- endfor %}
+  </div>
+</div>
+<div class="panel panel--grow">
+  <div class="p-h"><span>event stream</span><span>git log</span></div>
+  <div class="stream">
+    {%- for e in act.recent limit: 8 %}
+    <div><span class="t">{{ e.date | date: "%b %d" | downcase }}</span> <span class="r">{{ e.repo }}</span> <span class="m">{{ e.text | escape }}</span></div>
+    {%- endfor %}
+  </div>
+</div>
+{%- else %}
+<div class="panel">
+  <div class="p-h"><span>git log</span><span>latest</span></div>
+  <div class="log">
+    {%- for e in act.recent limit: 5 %}
+    <div><span class="t">{{ e.date | date: "%b %d" | downcase }}</span><span><span class="r">{{ e.repo }}</span> <span class="m">{{ e.text | escape }}</span></span></div>
+    {%- endfor %}
+  </div>
+  <div class="src">from my own repositories, updated when I publish</div>
+</div>
+{%- endif %}
+{%- endif -%}
+{%- if include.variant == 'now' %}
+<div class="panel panel--last">
+  <div class="p-h"><span>ping</span><span></span></div>
+  <div class="contact">
+    <a href="https://github.com/atr0t0s"><span>github</span><span>atr0t0s →</span></a>
+    <a href="mailto:george@violaris.org"><span>email</span><span>george@violaris.org →</span></a>
+    <a href="{{ '/newsletter' | relative_url }}"><span>newsletter</span><span>merge conflict →</span></a>
+  </div>
+</div>
+{%- endif %}

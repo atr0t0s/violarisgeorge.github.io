@@ -1,0 +1,22 @@
+last_modified: 2026-12-14
+intro: "This is a [now page](https://nownownow.com/about). It's a snapshot of what I'm focused on right now."
+reading:
+  - title: The Gentleman Bastard Sequence
+    author: Scott Lynch
+    note: "Fantasy heist novels with sharp dialogue and elaborate cons."
+    state: reading
+  - title: The Law
+    author: Frédéric Bastiat
+    note: "Short, sharp treatise on government overreach and individual liberty."
+    state: queued
+recommend:
+  note: "Recommendations welcome —"
+  link_text: get in touch
+  url: mailto:george@violaris.org
+thinking:
+  - lead: "Agent memory architectures beyond simple vector search —"
+    rest: "retrieval is the easy part, knowing *what* to remember and *when* to forget is where it gets interesting."
+  - lead: "When reinforcement learning makes sense vs LLM tool-calling for trading decisions."
+    rest: "The answer is \"it depends\" but the details matter a lot."
+  - lead: "How to make AI agents actually useful in production, not just demo-impressive."
+    rest: "The gap between a cool prototype and something that works reliably at 3am is still enormous."

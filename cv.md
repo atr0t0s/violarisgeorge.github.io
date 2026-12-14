@@ -1,15 +1,15 @@
 ---
 layout: default
 title: CV
+head_title: George Violaris
+lede: "CTO — AI Systems & Software Engineering"
 ---
 
 <section class="cv-header">
-  <h1>George Violaris</h1>
-  <p class="cv-title">CTO — AI Systems & Software Engineering</p>
   <p class="cv-location">Nicosia, Cyprus</p>
   <div class="cv-links">
     <a href="https://x.com/atr0t0s">@atr0t0s</a>
-    <a href="https://blog.violaris.org">Blog</a>
+    <a href="https://medium.com/@violaris.org">Blog</a>
     <a href="https://violaris.org">violaris.org</a>
     <a href="{{ '/assets/george-violaris-cv.pdf' | relative_url }}" class="cv-download">Download CV</a>
   </div>

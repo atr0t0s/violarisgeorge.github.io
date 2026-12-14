@@ -1,166 +1,93 @@
 <!doctype html>
 <html lang="{{ site.lang | default: "en-US" }}">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="view-transition" content="same-origin">
-  <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-8XQYR3H72D"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'G-8XQYR3H72D');
-  </script>
-  <script>
-  (function(){var t=localStorage.getItem('theme');if(!t){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme:light)').matches?'light':'dark'}document.documentElement.setAttribute('data-theme',t)})();
-  </script>
-  {% seo %}
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="{{ '/assets/css/style.css?v=49' | relative_url }}">
+{% include console/head.html %}
 </head>
-<body class="landing-page-body">
-  <nav class="site-nav landing-nav-bar">
-    <a href="/" class="nav-logo">GV</a>
-    {% include nav-actions.html %}
-  </nav>
+<body class="layout-landing">
+  <canvas id="field" aria-hidden="true"></canvas>
+  <div class="scan" aria-hidden="true"></div>
+  <div class="shell">
+    {% include console/bar.html %}
+    <main class="main" id="main">
 
-  <div class="landing">
-    <section class="landing-hero" data-section="Welcome">
-      <canvas id="hero-canvas" class="hero-canvas"></canvas>
-      <div class="hero-content">
-        <h1>George Violaris</h1>
-        <p class="hero-role">CTO & Software Engineer</p>
-        <p class="hero-pitch">Building AI products at Hatchworks VC.<br>Shipping <strong>Zeig.ai</strong> and <strong>Spectre.ai</strong>.</p>
-        <div class="hero-socials">
-          <a href="https://github.com/atr0t0s" class="hero-social" title="GitHub"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a>
-          <a href="https://x.com/atr0t0s" class="hero-social" title="X"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M14.234 10.162 22.977 0h-2.072l-7.591 8.824L7.251 0H.258l9.168 13.343L.258 24H2.33l8.016-9.318L16.749 24h6.993zm-2.837 3.299-.929-1.329L3.076 1.56h3.182l5.965 8.532.929 1.329 7.754 11.09h-3.182z"/></svg></a>
-          <a href="https://blog.violaris.org" class="hero-social" title="Medium"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M4.21 0A4.201 4.201 0 0 0 0 4.21v15.58A4.201 4.201 0 0 0 4.21 24h15.58A4.201 4.201 0 0 0 24 19.79v-1.093c-.137.013-.278.02-.422.02-2.577 0-4.027-2.146-4.09-4.832a7.592 7.592 0 0 1 .022-.708c.093-1.186.475-2.241 1.105-3.022a3.885 3.885 0 0 1 1.395-1.1c.468-.237 1.127-.367 1.664-.367h.023c.101 0 .202.004.303.01V4.211A4.201 4.201 0 0 0 19.79 0Zm.198 5.583h4.165l3.588 8.435 3.59-8.435h3.864v.146l-.019.004c-.705.16-1.063.397-1.063 1.254h-.003l.003 10.274c.06.676.424.885 1.063 1.03l.02.004v.145h-4.923v-.145l.019-.005c.639-.144.994-.353 1.054-1.03V7.267l-4.745 11.15h-.261L6.15 7.569v9.445c0 .857.358 1.094 1.063 1.253l.02.004v.147H4.405v-.147l.019-.004c.705-.16 1.065-.397 1.065-1.253V6.987c0-.857-.358-1.094-1.064-1.254l-.018-.004zm19.25 3.668c-1.086.023-1.733 1.323-1.813 3.124H24V9.298a1.378 1.378 0 0 0-.342-.047Zm-1.862 3.632c-.1 1.756.86 3.239 2.204 3.634v-3.634z"/></svg></a>
-          <a href="{{ '/newsletter' | relative_url }}" class="hero-social" title="Newsletter"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M22.539 8.242H1.46V5.406h21.08v2.836zM1.46 10.812V24L12 18.11 22.54 24V10.812H1.46zM22.54 0H1.46v2.836h21.08V0z"/></svg></a>
+      <section class="hero">
+        <div class="hero-main">
+          <div class="boot" data-boot>
+            <div>[ <span class="ok">ok</span> ] mounting /projects …… {{ site.data.projects | size }} found</div>
+            <div>[ <span class="ok">ok</span> ] orgs: {% for o in site.data.orgs %}{{ o.id }}{% unless forloop.last %} · {% endunless %}{% endfor %}</div>
+            {%- if site.data.activity %}
+            <div>[ <span class="ok">ok</span> ] indexed {{ site.data.activity.totals.commits }} commits · 12 months</div>
+            {%- endif %}
+            <div>[ <span class="ok">ok</span> ] ready</div>
+          </div>
+          <div class="prompt"><i>~</i> whoami</div>
+          <h1><span data-decode>George</span><br><span data-decode>Violaris</span><span class="cur" aria-hidden="true"></span></h1>
+          <p class="role"><b>CTO &amp; Software Engineer.</b> Building AI products at Hatchworks VC and Elicon.<br>Shipping {% assign shipping = site.data.projects | where_exp: "p", "p.org != 'open-source'" %}{% for p in shipping %}<b>{{ p.name }}</b>{% if forloop.rindex == 2 %} and {% elsif forloop.last == false %}, {% endif %}{% endfor %}.</p>
+          <form class="ask" action="{{ '/ask/' | relative_url }}" method="get" role="search">
+            <label class="ask-box">
+              <i aria-hidden="true">›</i>
+              <span class="sr-only">Ask my agent a question about my work</span>
+              <input type="text" name="q" autocomplete="off" spellcheck="false" placeholder="ask my agent anything about my work" data-ask>
+              <button type="submit" class="kbd" aria-label="Ask">↵</button>
+            </label>
+            <div class="ask-hint"><span>ask my agent anything about my work</span><span><kbd>/</kbd> to focus</span><span><kbd>⌘K</kbd> jump anywhere</span></div>
+          </form>
         </div>
-        <div class="hero-nav">
-          <a href="{{ '/about' | relative_url }}" class="hero-link">About</a>
-          <a href="{{ '/blog' | relative_url }}" class="hero-link">Insights</a>
-          <a href="{{ '/projects' | relative_url }}" class="hero-link">Projects</a>
-          <a href="{{ '/lab' | relative_url }}" class="hero-link">Lab</a>
-          <a href="{{ '/cv' | relative_url }}" class="hero-link">Resume</a>
-        </div>
-      </div>
-    </section>
+        <aside class="hero-side" aria-label="Activity">
+          {% include console/activity-rail.html variant="home" %}
+        </aside>
+      </section>
 
-    <div class="landing-body" id="landing-content">
-    <section class="landing-substack" data-section="Newsletter" data-reveal>
-      <h2 class="section-label">From the Newsletter</h2>
-      <div class="substack-grid">
-        <a href="https://open.substack.com/pub/mergeconf/p/building-ai-products-that-people?r=4am0j&utm_campaign=post&utm_medium=web&showWelcomeOnShare=true" target="_blank" rel="noopener" class="substack-card">
-          <img src="{{ '/assets/promos/issue_4.jpg' | relative_url }}" alt="Building AI Products That People Actually Use" loading="lazy">
-        </a>
-        <a href="https://open.substack.com/pub/mergeconf/p/how-i-built-an-ai-agent-first-frontend?r=4am0j&utm_campaign=post&utm_medium=web&showWelcomeOnShare=true" target="_blank" rel="noopener" class="substack-card">
-          <img src="{{ '/assets/promos/vio-nl.jpg' | relative_url }}" alt="How I Built an AI-Agent-First Frontend Framework" loading="lazy">
-        </a>
-        <a href="https://mergeconf.substack.com/p/why-i-built-an-ai-framework-in-php" target="_blank" rel="noopener" class="substack-card">
-          <img src="{{ '/assets/promos/php-ai-framework.jpg' | relative_url }}" alt="Why I Built an AI Framework in PHP" loading="lazy">
-        </a>
-      </div>
-    </section>
-
-    <section class="landing-featured" data-section="Insights" data-reveal>
-      <h2 class="section-label">Featured Insights</h2>
-      <div class="featured-grid">
-        <a href="https://medium.com/@violaris.org/the-agentic-development-loop-how-i-ship-features-with-claude-code-a14db265379c" class="featured-card">
-          <span class="featured-icon">&#8635;</span>
-          <h3>The Agentic Development Loop</h3>
-          <p>The value of agentic coding isn't speed. It's that it forces you to be explicit about what you'd normally leave implicit.</p>
-        </a>
-        <a href="https://blog.violaris.org/ai-existential-dread-and-developer-ego-death" class="featured-card">
-          <span class="featured-icon">&#9671;</span>
-          <h3>AI Existential Dread and Developer Ego Death</h3>
-          <p>I haven't written a line of code in two weeks. The strangest part isn't the realization -- it's that I don't feel anything about it.</p>
-        </a>
-        <a href="https://blog.violaris.org/1-500-lines-one-commit-fc7afc3fa6d5" class="featured-card">
-          <span class="featured-icon">&#9998;</span>
-          <h3>1,500 Lines, One Commit</h3>
-          <p>I built a full custom charting system, then deleted 1,923 lines when TradingView's widget turned out to be simpler and better.</p>
-        </a>
-      </div>
-    </section>
-
-    <section class="landing-glance" data-section="At a Glance" data-reveal>
-      <div class="glance-grid">
-        <div class="glance-card" id="glance-resource">
-          <h2 class="section-label">From the Reading List</h2>
-          <div class="glance-scroll" id="glance-resource-body"></div>
-          <a href="{{ '/resources' | relative_url }}" class="glance-more">Browse all &rarr;</a>
+      <div class="sec-h"><span><b>ps aux</b> · projects</span><span>{{ site.data.projects | size }} processes · {{ site.data.orgs | size }} orgs</span></div>
+      <section class="orgs">
+        {%- for o in site.data.orgs %}
+        {%- assign ps = site.data.projects | where: "org", o.id %}
+        <div class="org" data-org="{{ o.id }}">
+          <div class="org-h"><span class="path"><span>~/</span>{{ o.id }}</span><span class="c">{{ ps | size }} {{ o.noun }}</span></div>
+          {%- for p in ps %}
+          {% include console/project-card.html p=p variant="card" %}
+          {%- endfor %}
         </div>
-        <div class="glance-card" id="glance-wisdom">
-          <h2 class="section-label">Wisdom</h2>
-          <div class="glance-scroll" id="glance-wisdom-body"></div>
-        </div>
-        <div class="glance-card" id="glance-tweet">
-          <h2 class="section-label">Pinned</h2>
-          <div id="glance-tweet-embed">
-            <blockquote class="twitter-tweet" data-dnt="true"><p lang="en" dir="ltr">Whoever tells you that apps or saas will die because of AI fits into one of these: they&#39;re either selling AI or they have no clue how software is built and why non-software companies or just normal people buy their software from software companies, be it off the shelf or bespoke.</p>&mdash; George Violaris (@atr0t0s) <a href="https://twitter.com/atr0t0s/status/2026018546992472347?ref_src=twsrc%5Etfw">February 23, 2026</a></blockquote>
+        {%- endfor %}
+      </section>
+
+      <div class="sec-h"><span><span class="n">01</span><b>insights</b></span><a class="dlink" href="{{ '/blog/' | relative_url }}">all posts →</a></div>
+      <section class="index">
+        {%- for w in site.data.writing.featured %}
+        <a class="index-row" href="{{ w.url }}" data-insight="{{ forloop.index }}">
+          <span class="ix">i.{{ forloop.index }}</span>
+          <span class="tx"><b>{{ w.title }}</b><span>{{ w.blurb }}</span></span>
+          <span class="tag">read →</span>
+        </a>
+        {%- endfor %}
+      </section>
+
+      <div class="sec-h"><span><span class="n">02</span><b>newsletter</b> · merge conflict</span><a class="dlink" href="{{ '/newsletter/' | relative_url }}">subscribe →</a></div>
+      <section class="promos">
+        {%- for n in site.data.writing.newsletter %}
+        <a class="promo" href="{{ n.url }}" data-newsletter="{{ forloop.index }}">
+          <img src="{{ n.image | relative_url }}" alt="{{ n.title }}" loading="lazy">
+          <span>{{ n.title }}</span>
+        </a>
+        {%- endfor %}
+      </section>
+
+      <div class="ticker" aria-label="Latest writing">
+        <span class="lbl">latest</span>
+        <div class="ticker-track">
+          <div class="ticker-run">
+            {%- for i in (1..2) %}
+            {%- for w in site.data.writing.featured %}<a href="{{ w.url }}"{% if i == 2 %} aria-hidden="true" tabindex="-1"{% endif %}><b>{{ w.title }}</b> · insight</a>{% endfor %}
+            {%- for n in site.data.writing.newsletter %}<a href="{{ n.url }}"{% if i == 2 %} aria-hidden="true" tabindex="-1"{% endif %}><b>{{ n.title }}</b> · newsletter</a>{% endfor %}
+            {%- endfor %}
           </div>
         </div>
       </div>
-    </section>
-
-    <section class="landing-featured" data-section="Featured Work" data-reveal>
-      <h2 class="section-label">Featured Work</h2>
-      <div class="featured-grid">
-        <a href="{{ '/lab/smallwork-php-ai-framework' | relative_url }}" class="featured-card featured-card--has-img">
-          <img src="{{ '/assets/promos/smallwork.jpg' | relative_url }}" alt="Smallwork" class="featured-card-img" loading="lazy">
-          <div class="featured-card-body">
-            <h3>Smallwork</h3>
-            <p>A full-stack PHP AI framework. Multi-provider gateway, vector search, RAG, and AI middleware built into the request pipeline.</p>
-          </div>
-        </a>
-        <a href="{{ '/lab/vio-ai-first-framework' | relative_url }}" class="featured-card featured-card--has-img">
-          <img src="{{ '/assets/promos/vio.jpg' | relative_url }}" alt="Vio Framework" class="featured-card-img" loading="lazy">
-          <div class="featured-card-body">
-            <h3>Vio Framework</h3>
-            <p>An AI-agent-first frontend framework. ~1,200 lines of TypeScript that rethinks how agents interact with UIs.</p>
-          </div>
-        </a>
-        <a href="{{ '/lab/obsitui-vim-editor' | relative_url }}" class="featured-card featured-card--has-img">
-          <img src="{{ '/assets/promos/obsitui.jpg' | relative_url }}" alt="ObsiTUI" class="featured-card-img" loading="lazy">
-          <div class="featured-card-body">
-            <h3>ObsiTUI</h3>
-            <p>Terminal client for Obsidian with real vim modal editing and AI-powered RAG search. 301 tests.</p>
-          </div>
-        </a>
-      </div>
-    </section>
-
-    {% include explore.html %}
-    </div>
+    </main>
+    {% include console/footer.html %}
   </div>
-
-  <footer class="site-footer">
-    {% include social-icons.html %}
-    <p>&copy; {{ 'now' | date: "%Y" }} George Violaris</p>
-  </footer>
-
-  {% include search.html %}
-  <script src="{{ '/assets/js/theme.js' | relative_url }}" defer></script>
-  <script src="https://unpkg.com/lunr@2.3.9/lunr.min.js" defer></script>
-  <script src="{{ '/assets/js/command-palette.js' | relative_url }}" defer></script>
-  <script src="{{ '/assets/js/canvas.js' | relative_url }}" defer></script>
-  <script src="{{ '/assets/js/animations.js' | relative_url }}" defer></script>
-  <script src="{{ '/assets/js/section-nav.js' | relative_url }}" defer></script>
-  <script src="{{ '/assets/js/explore-nav.js' | relative_url }}" defer></script>
-  <script src="{{ '/assets/js/glance.js?v=25' | relative_url }}" defer></script>
-  {% if site.google_analytics %}
-  <script>
-    (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
-    (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
-    m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
-    })(window,document,'script','https://www.google-analytics.com/analytics.js','ga');
-    ga('create', '{{ site.google_analytics }}', 'auto');
-    ga('send', 'pageview');
-  </script>
-  {% endif %}
+{% include console/scripts.html %}
+  <script src="{{ '/assets/js/console/heatmap.js?v=1' | relative_url }}" defer></script>
+  <script src="{{ '/assets/js/console/hero.js?v=1' | relative_url }}" defer></script>
 </body>
 </html>

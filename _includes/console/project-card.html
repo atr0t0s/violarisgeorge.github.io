@@ -1,0 +1,17 @@
+{%- comment -%} params: p (project), variant: card | row {%- endcomment -%}
+{%- assign p = include.p -%}
+{%- if p.url -%}{%- assign href = p.url -%}{%- assign go = 'open →' -%}
+{%- else -%}{%- assign href = 'https://github.com/' | append: p.repo -%}{%- assign go = 'github →' -%}{%- endif -%}
+{%- if include.variant == 'row' -%}
+<div class="prow" data-project="{{ p.id }}">
+  <h3><a href="{{ href }}">{{ p.name }}</a></h3>
+  <p>{{ p.now_blurb | default: p.blurb }}{% if p.repo %} <a class="dlink" href="https://github.com/{{ p.repo }}">{{ p.repo }}</a>{% endif %}</p>
+  <span class="st st--{{ p.status }}">{{ p.status }}</span>
+</div>
+{%- else -%}
+<a class="proj" href="{{ href }}" data-project="{{ p.id }}">
+  <span class="proj-top"><h3>{{ p.name }}</h3><span class="st st--{{ p.status }}">{{ p.status }}</span></span>
+  <p>{{ p.blurb }}</p>
+  <span class="proj-meta"><span>{{ p.domain | default: p.repo }}</span><span class="go">{{ go }}</span></span>
+</a>
+{%- endif -%}

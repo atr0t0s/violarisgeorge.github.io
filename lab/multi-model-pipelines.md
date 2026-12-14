@@ -5,7 +5,6 @@ date: 2026-02-24
 comments: true
 ---
 
-## Orchestrating Multi-Model AI Pipelines
 
 We're building a financial analysis platform at Hatchworks. The core interaction is simple: a user asks a question about a stock or a market, and the system figures out what data to pull, runs the right analysis, and returns a coherent answer. The tricky part is that "figures out" is doing a lot of heavy lifting in that sentence.
 

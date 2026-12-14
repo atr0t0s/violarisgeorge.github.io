@@ -5,7 +5,6 @@ date: 2026-02-24
 comments: true
 ---
 
-## Building a Vim Editor as a Pure State Machine
 
 [Obsitui](https://github.com/atr0t0s/obsitui) is a terminal UI for browsing and managing Obsidian vaults. It's built with Ink (React for CLI) and TypeScript -- a full TUI with fuzzy search, graph view, AI chat, and rich markdown rendering. The kind of tool where you live inside your terminal and never touch the mouse.
 

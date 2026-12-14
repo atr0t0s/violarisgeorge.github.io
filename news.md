@@ -3,7 +3,6 @@ layout: default
 title: AI News
 ---
 
-# AI News
 
 Latest artificial intelligence news, updated hourly.
 
