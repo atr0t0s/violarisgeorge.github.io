@@ -22,7 +22,7 @@
           </div>
           <div class="prompt"><i>~</i> whoami</div>
           <h1><span data-decode>George</span><br><span data-decode>Violaris</span><span class="cur" aria-hidden="true"></span></h1>
-          <p class="role"><b>CTO &amp; Software Engineer.</b> Building AI products at Hatchworks VC and Elicon.<br>Shipping {% assign shipping = site.data.projects | where_exp: "p", "p.org != 'open-source'" %}{% for p in shipping %}<b>{{ p.name }}</b>{% if forloop.rindex == 2 %} and {% elsif forloop.last == false %}, {% endif %}{% endfor %}.</p>
+          <p class="role"><b>Systems Architecture &amp; Agentic Engineering.</b> Shipping applied AI products, developer tools, and notes from production.</p>
           <form class="ask" action="{{ '/ask/' | relative_url }}" method="get" role="search">
             <label class="ask-box">
               <i aria-hidden="true">›</i>

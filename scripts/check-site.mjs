@@ -89,7 +89,7 @@ group('home', (site, { read, ROOT }) => {
   const h = read(site, '/');
   const h1 = (h.match(/<h1[\s\S]*?<\/h1>/) || [''])[0];
   if (!h1.includes('George') || !h1.includes('Violaris')) errs.push('h1 lacks name');
-  if (!h.includes('Building AI products at Hatchworks VC and Elicon.')) errs.push('hero line missing');
+  if (!h.includes('Shipping applied AI products, developer tools, and notes from production.')) errs.push('hero line missing');
   if (count(h, /data-project="/g) !== 7) errs.push(`project cards: ${count(h, /data-project="/g)}`);
   const orgs = [...h.matchAll(/data-org="([^"]+)"/g)].map(m => m[1]);
   if (orgs.join() !== 'elicon,hatchworks,open-source') errs.push(`org columns: ${orgs}`);

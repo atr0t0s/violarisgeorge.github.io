@@ -1,4 +1,4 @@
 ---
 layout: landing
-title: George Violaris - CTO & Software Engineer
+title: George Violaris - Systems Architecture & Agentic Engineering
 ---

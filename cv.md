@@ -2,7 +2,7 @@
 layout: default
 title: CV
 head_title: George Violaris
-lede: "CTO — AI Systems & Software Engineering"
+lede: "Systems Architecture & Agentic Engineering"
 ---
 
 <section class="cv-header">
