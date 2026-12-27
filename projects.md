@@ -71,7 +71,7 @@ Financial analysis through conversation using multiple LLMs and vision AI.
 
 <div class="project-card" markdown="1">
 
-### [Smallwork](https://smallwork.violaris.org)
+### [Smallwork](https://smallwork.elicon.io)
 
 A small footprint full-stack AI framework for PHP. Build AI-powered web applications with a unified multi-provider gateway, server-rendered templates, vector search, and enterprise features — without the overhead of a large framework.
 
@@ -87,7 +87,7 @@ I kept running into the same problem on PHP projects: bolt on an HTTP client for
 
 PHP 8.2+. MIT licensed.
 
-[Lab article](/lab/smallwork-php-ai-framework) &#183; [Website](https://smallwork.violaris.org) &#183; [GitHub](https://github.com/elicondigital/smallwork)
+[Lab article](/lab/smallwork-php-ai-framework) &#183; [Website](https://smallwork.elicon.io) &#183; [GitHub](https://github.com/elicondigital/smallwork)
 
 </div>
 
@@ -109,7 +109,7 @@ I got tired of watching LLMs generate broken JSX, violate hook ordering rules, a
 
 ~1200 lines of TypeScript. No external dependencies.
 
-[Lab article](/lab/vio-ai-first-framework) &#183; [MCP tooling](/lab/vio-mcp-tooling) &#183; [Website](https://vio.violaris.org) &#183; [GitHub](https://github.com/elicondigital/vio)
+[Lab article](/lab/vio-ai-first-framework) &#183; [MCP tooling](/lab/vio-mcp-tooling) &#183; [Website](https://vio.elicon.io) &#183; [GitHub](https://github.com/elicondigital/vio)
 
 </div>
 

@@ -8,7 +8,7 @@ comments: true
 
 Every PHP AI project I've seen starts the same way. You pick a framework — Laravel, Symfony, Slim — then bolt on an HTTP client to talk to OpenAI, write a wrapper to normalize responses, add another wrapper when the client wants Anthropic support, then realize your embeddings pipeline needs a vector database, and suddenly half your codebase is glue code that has nothing to do with your application.
 
-[Smallwork](https://smallwork.violaris.org) is a full-stack PHP framework built around AI from the start. Router, database, auth, templates, vector search, multi-provider AI gateway — all in one package, all designed to work together, all without the overhead of a large framework. This article covers the architecture decisions behind it.
+[Smallwork](https://smallwork.elicon.io) is a full-stack PHP framework built around AI from the start. Router, database, auth, templates, vector search, multi-provider AI gateway — all in one package, all designed to work together, all without the overhead of a large framework. This article covers the architecture decisions behind it.
 
 ### Why PHP, why now
 
