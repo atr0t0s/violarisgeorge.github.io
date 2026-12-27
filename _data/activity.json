@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-12-27T16:56:46.305Z",
-  "last_commit": "2026-12-27T18:31:08+02:00",
+  "generated_at": "2026-12-27T18:50:59.386Z",
+  "last_commit": "2026-12-27T20:43:38+02:00",
   "totals": {
-    "commits": 1527,
+    "commits": 1539,
     "ship_days": 56,
     "peak_day": 74
   },
@@ -62,7 +62,7 @@
     "2026-12-23": 6,
     "2026-12-25": 20,
     "2026-12-26": 72,
-    "2026-12-27": 61
+    "2026-12-27": 73
   },
   "repos": [
     {
@@ -83,7 +83,7 @@
     {
       "name": "mindxm",
       "org": "elicon",
-      "commits_30d": 151
+      "commits_30d": 157
     },
     {
       "name": "vio",
@@ -99,13 +99,38 @@
       "name": "obsitui",
       "org": "open-source",
       "commits_30d": 3
+    },
+    {
+      "name": "viotv",
+      "org": "open-source",
+      "commits_30d": 4
     }
   ],
   "recent": [
     {
       "date": "2026-12-27",
+      "repo": "viotv",
+      "text": "Footer: © 2026 VioTV · An Elicon Contraption"
+    },
+    {
+      "date": "2026-12-27",
+      "repo": "viotv",
+      "text": "Add Download page and APK download buttons for v2.3.0 / v1.0.2 releases"
+    },
+    {
+      "date": "2026-12-27",
+      "repo": "viotv",
+      "text": "Serve from custom domain viotv.elicon.io (base /)"
+    },
+    {
+      "date": "2026-12-27",
       "repo": "mindxm",
-      "text": "61 commits"
+      "text": "67 commits"
+    },
+    {
+      "date": "2026-12-27",
+      "repo": "viotv",
+      "text": "VioTV website: React + Vite site with launcher and remote docs"
     },
     {
       "date": "2026-12-26",
@@ -131,26 +156,6 @@
       "date": "2026-12-25",
       "repo": "obsitui",
       "text": "fix: prevent data loss when editing, renaming, tagging and toggling"
-    },
-    {
-      "date": "2026-12-25",
-      "repo": "vio",
-      "text": "Merge pull request #7 from elicondigital/chore/elicondigital-scope"
-    },
-    {
-      "date": "2026-12-25",
-      "repo": "vio",
-      "text": "chore!: move packages to @elicondigital scope, vio 3.0.0 and devtools 0.2.0"
-    },
-    {
-      "date": "2026-12-25",
-      "repo": "manychords",
-      "text": "1 commit"
-    },
-    {
-      "date": "2026-12-25",
-      "repo": "sudobang",
-      "text": "1 commit"
     }
   ]
 }

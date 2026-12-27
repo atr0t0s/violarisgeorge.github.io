@@ -63,3 +63,11 @@
   lab: /lab/obsitui-vim-editor
   blurb: "Terminal client for Obsidian with vim modal editing and AI-powered RAG search. 301 tests."
   now_blurb: "Terminal-based Obsidian client with vim keybindings."
+- id: viotv
+  name: VioTV
+  org: open-source
+  status: oss
+  url: https://viotv.elicon.io
+  repo: elicondigital/viotv-launcher
+  blurb: "An ad-free Android TV launcher and a phone remote to drive it. Kotlin and Jetpack Compose, no Accessibility Service needed."
+  now_blurb: "Ad-free Android TV launcher and phone remote."

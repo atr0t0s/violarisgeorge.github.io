@@ -134,6 +134,24 @@ I spend my day in the terminal and my knowledge base lived in Obsidian's Electro
 
 </div>
 
+<div class="project-card" markdown="1">
+
+### [VioTV](https://viotv.elicon.io)
+
+An ad-free home screen for Android TV and Google TV, plus a phone remote to drive it.
+
+**What it does:**
+
+- **Launcher:** groups apps into rows (Streaming, TV, Music, Games), hides bloat apps without uninstalling them, and has Continue Watching from Plex. Universal search covers Netflix, Prime Video, Apple TV+ and Plex.
+- **Remote:** finds TVs on your Wi-Fi, pairs once with a PIN, and then gives you a D-pad, a trackpad, media controls, phone-keyboard typing and voice search over Android TV Remote Protocol v2
+- No ADB, no Accessibility Service
+
+Kotlin and Jetpack Compose. MIT licensed.
+
+[Website](https://viotv.elicon.io) &#183; [Launcher on GitHub](https://github.com/elicondigital/viotv-launcher) &#183; [Remote on GitHub](https://github.com/elicondigital/viotv-remote)
+
+</div>
+
 </section>
 
 </div>

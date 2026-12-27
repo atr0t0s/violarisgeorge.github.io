@@ -47,6 +47,12 @@
       "name": "obsitui",
       "org": "open-source",
       "public": true
+    },
+    {
+      "dir": "viotv",
+      "name": "viotv",
+      "org": "open-source",
+      "public": true
     }
   ],
   "public_names": [

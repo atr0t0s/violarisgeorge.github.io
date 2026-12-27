@@ -50,9 +50,9 @@ group('data', (site, { ROOT }) => {
   const y = readFileSync(f, 'utf8');
   const ids = [...y.matchAll(/^- id: (\S+)/gm)].map(m => m[1]);
   const orgs = [...y.matchAll(/^  org: (\S+)/gm)].map(m => m[1]);
-  if (ids.join() !== 'manychords,sudobang,mindxm,zeig,spectre,vio,smallwork,obsitui') errs.push(`project ids/order: ${ids}`);
+  if (ids.join() !== 'manychords,sudobang,mindxm,zeig,spectre,vio,smallwork,obsitui,viotv') errs.push(`project ids/order: ${ids}`);
   const n = o => orgs.filter(x => x === o).length;
-  if (n('elicon') !== 3 || n('hatchworks') !== 2 || n('open-source') !== 3) errs.push(`org counts: ${orgs}`);
+  if (n('elicon') !== 3 || n('hatchworks') !== 2 || n('open-source') !== 4) errs.push(`org counts: ${orgs}`);
   for (const name of ['projects.yml', 'orgs.yml', 'writing.yml', 'now.yml']) {
     const p = join(ROOT, '_data', name);
     if (!existsSync(p)) { errs.push(`missing _data/${name}`); continue; }
@@ -90,7 +90,7 @@ group('home', (site, { read, ROOT }) => {
   const h1 = (h.match(/<h1[\s\S]*?<\/h1>/) || [''])[0];
   if (!h1.includes('George') || !h1.includes('Violaris')) errs.push('h1 lacks name');
   if (!h.includes('Shipping applied AI products, developer tools, and notes from production.')) errs.push('hero line missing');
-  if (count(h, /data-project="/g) !== 8) errs.push(`project cards: ${count(h, /data-project="/g)}`);
+  if (count(h, /data-project="/g) !== 9) errs.push(`project cards: ${count(h, /data-project="/g)}`);
   const orgs = [...h.matchAll(/data-org="([^"]+)"/g)].map(m => m[1]);
   if (orgs.join() !== 'elicon,hatchworks,open-source') errs.push(`org columns: ${orgs}`);
   if (!h.includes('https://spectre.ai')) errs.push('no spectre.ai link');
@@ -111,7 +111,7 @@ group('now', (site, { read }) => {
   if (!h.includes('cat now.md')) errs.push('no "cat now.md"');
   if (!/last write\s*<b>2026-12-14<\/b>/.test(h)) errs.push('no "last write 2026-12-14" stamp');
   if (count(h, /data-org="/g) !== 3) errs.push(`org groups: ${count(h, /data-org="/g)}`);
-  if (count(h, /data-project="/g) !== 8) errs.push(`project rows: ${count(h, /data-project="/g)}`);
+  if (count(h, /data-project="/g) !== 9) errs.push(`project rows: ${count(h, /data-project="/g)}`);
   for (const r of ['vio', 'smallwork', 'obsitui'])
     if (!h.includes(`https://github.com/elicondigital/${r}`)) errs.push(`no elicondigital/${r} link`);
   if (h.includes('hatchworksvc/')) errs.push('still links hatchworksvc/');
