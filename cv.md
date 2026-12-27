@@ -22,6 +22,12 @@ lede: "Systems Architecture & Agentic Engineering"
 <div class="cv-timeline">
 
   <div class="cv-entry" data-reveal>
+    <span class="cv-date">2025 – Present</span>
+    <h3>Chief Technology Officer</h3>
+    <p class="cv-company">Zeig</p>
+  </div>
+
+  <div class="cv-entry" data-reveal>
     <span class="cv-date">2021 – Present</span>
     <h3>Chief Technology Officer</h3>
     <p class="cv-company">Hatchworks VC</p>

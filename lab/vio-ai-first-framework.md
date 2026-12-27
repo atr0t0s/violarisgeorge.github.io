@@ -6,7 +6,7 @@ comments: true
 ---
 
 
-[Vio](https://github.com/atr0t0s/vio) is a frontend framework where components are pure data structures, state is immutable, and everything is observable. It's designed for AI agents to author, introspect, and control web applications programmatically.
+[Vio](https://github.com/elicondigital/vio) is a frontend framework where components are pure data structures, state is immutable, and everything is observable. It's designed for AI agents to author, introspect, and control web applications programmatically.
 
 This sounds like a niche requirement until you watch an LLM try to write a React component. It generates JSX with mismatched brackets. It puts hooks inside conditionals. It forgets to close a fragment. It invents props that don't exist. These aren't intelligence failures -- they're format failures. The LLM understands what UI it wants to build. It just can't reliably produce the syntax that React demands.
 

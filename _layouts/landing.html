@@ -43,7 +43,7 @@
         {%- for o in site.data.orgs %}
         {%- assign ps = site.data.projects | where: "org", o.id %}
         <div class="org" data-org="{{ o.id }}">
-          <div class="org-h"><span class="path"><span>~/</span>{{ o.id }}</span><span class="c">{{ ps | size }} {{ o.noun }}</span></div>
+          <div class="org-h">{% if o.url %}<a class="path org-link" href="{{ o.url }}"><span>~/</span>{{ o.id }}</a>{% else %}<span class="path"><span>~/</span>{{ o.id }}</span>{% endif %}<span class="c">{{ ps | size }} {{ o.noun }}</span></div>
           {%- for p in ps %}
           {% include console/project-card.html p=p variant="card" %}
           {%- endfor %}

@@ -1,6 +1,9 @@
 {
   "root": "~/Projects/gv",
   "author": "George Violaris",
+  "all_authors_remotes": [
+    "github.com/elicondigital/"
+  ],
   "named": [
     {
       "dir": "songbook-app",
@@ -21,6 +24,12 @@
       "public": false
     },
     {
+      "dir": "mindxm",
+      "name": "mindxm",
+      "org": "elicon",
+      "public": false
+    },
+    {
       "dir": "vio-framework",
       "name": "vio",
       "org": "open-source",
@@ -30,7 +39,8 @@
       "dir": "smallwork",
       "name": "smallwork",
       "org": "open-source",
-      "public": true
+      "public": true,
+      "all_authors": true
     },
     {
       "dir": "obsitui",

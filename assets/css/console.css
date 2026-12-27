@@ -522,6 +522,8 @@ pre:hover .copy-btn, .copy-btn:focus-visible { opacity: 1; }
 .page-body .project-card h3 a { color: var(--hi); border: 0; }
 .page-body .project-card h3 a:hover { color: var(--acid); }
 .org-h a.path:hover { color: var(--acid); }
+a.org-link { color: inherit; text-decoration: none; }
+a.org-link:hover, a.org-link:hover span { color: var(--acid); }
 
 /* ---------- 21. Reading layout (Lab articles, case studies) ---------- */
 .article-wrap { display: grid; grid-template-columns: minmax(0, 720px) minmax(200px, 260px); gap: 64px; padding: 40px var(--pad) 72px; }

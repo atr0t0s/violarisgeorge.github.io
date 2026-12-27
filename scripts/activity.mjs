@@ -5,7 +5,9 @@
 // Privacy rules:
 //  - every repo under config.root counts towards the totals and heatmap;
 //  - only repos listed in config.named are ever named;
-//  - private named repos show commit counts, never commit messages.
+//  - private named repos show commit counts, never commit messages;
+//  - repos whose origin remote matches config.all_authors_remotes (or named with all_authors: true)
+//    count every author's commits, not only config.author's.
 import { execFileSync } from 'node:child_process';
 import { existsSync, readdirSync, readFileSync, writeFileSync, statSync } from 'node:fs';
 import { join, dirname } from 'node:path';
@@ -18,12 +20,20 @@ const RECENT_MAX = 10;
 // Local calendar date of the commit's author time, as written in the ISO string (keeps the author's own day).
 const dayOf = iso => iso.slice(0, 10);
 
+function originOf(dir) {
+  try {
+    return execFileSync('git', ['-C', dir, 'remote', 'get-url', 'origin'],
+      { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim();
+  } catch { return ''; }
+}
+
+// author null = every author.
 function repoCommits(dir, author, since) {
   let out;
   try {
     // No --since: git stops walking at the first commit older than the cutoff, which
     // skips newer commits behind it when dates are out of order. Filter here instead.
-    out = execFileSync('git', ['-C', dir, 'log', '--all', `--author=${author}`,
+    out = execFileSync('git', ['-C', dir, 'log', '--all', ...(author ? [`--author=${author}`] : []),
       '--format=%H%x1f%aI%x1f%s'], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] });
   } catch { return []; }
   const seen = new Set();
@@ -48,14 +58,16 @@ export function collect(config, now = new Date()) {
     ? readdirSync(root).filter(d => { const p = join(root, d); return statSync(p).isDirectory() && existsSync(join(p, '.git')); })
     : [];
 
+  const orgRemotes = config.all_authors_remotes || [];
   for (const d of dirs) {
-    const commits = repoCommits(join(root, d), config.author, since);
+    const meta = named.get(d);
+    const allAuthors = meta?.all_authors || (orgRemotes.length && orgRemotes.some(r => originOf(join(root, d)).includes(r)));
+    const commits = repoCommits(join(root, d), allAuthors ? null : config.author, since);
     for (const c of commits) {
       const k = dayOf(c.date);
       daily[k] = (daily[k] || 0) + 1;
       if (!last || new Date(c.date) > new Date(last)) last = c.date;
     }
-    const meta = named.get(d);
     if (!meta) continue;
     repos.push({ name: meta.name, org: meta.org, commits_30d: commits.filter(c => new Date(c.date).getTime() >= since30).length });
     if (meta.public) {

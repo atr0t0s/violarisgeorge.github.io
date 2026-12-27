@@ -12,7 +12,7 @@ layout: default
       {%- for o in site.data.orgs %}
       {%- assign ps = site.data.projects | where: "org", o.id %}
       <div class="grp" data-org="{{ o.id }}">
-        <div class="grp-org"><span>~/</span>{{ o.id }}<small>{{ ps | size }} {{ o.noun }}</small></div>
+        <div class="grp-org">{% if o.url %}<a class="org-link" href="{{ o.url }}"><span>~/</span>{{ o.id }}</a>{% else %}<span>~/</span>{{ o.id }}{% endif %}<small>{{ ps | size }} {{ o.noun }}</small></div>
         <div class="grp-rows">
           {%- for p in ps %}
           {% include console/project-card.html p=p variant="row" %}

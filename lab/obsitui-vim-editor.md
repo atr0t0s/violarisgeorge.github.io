@@ -6,7 +6,7 @@ comments: true
 ---
 
 
-[Obsitui](https://github.com/atr0t0s/obsitui) is a terminal UI for browsing and managing Obsidian vaults. It's built with Ink (React for CLI) and TypeScript -- a full TUI with fuzzy search, graph view, AI chat, and rich markdown rendering. The kind of tool where you live inside your terminal and never touch the mouse.
+[Obsitui](https://github.com/elicondigital/obsitui) is a terminal UI for browsing and managing Obsidian vaults. It's built with Ink (React for CLI) and TypeScript -- a full TUI with fuzzy search, graph view, AI chat, and rich markdown rendering. The kind of tool where you live inside your terminal and never touch the mouse.
 
 It needed an inline editor. The obvious approach was to shell out to `$EDITOR` -- and Obsitui supports that -- but it breaks the TUI flow. You leave the app, your editor opens, you save and quit, and the app has to figure out what changed. It works, but it's clunky. For quick edits, I wanted something that stayed inside the terminal, right there in the same React render loop.
 

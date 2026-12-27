@@ -100,3 +100,35 @@ test('missing root or non-git folder is skipped without throwing', () => {
   assert.equal(r.totals.commits, 0);
   assert.equal(r.last_commit, null);
 });
+
+test('org repos count every author; other repos stay author-only', () => {
+  const r2 = mkdtempSync(join(tmpdir(), 'activity-org-'));
+  try {
+    const mk = (name, remote) => {
+      const d = join(r2, name);
+      mkdirSync(d);
+      execFileSync('git', ['init', '-q', d]);
+      if (remote) execFileSync('git', ['-C', d, 'remote', 'add', 'origin', remote]);
+      return d;
+    };
+    const org = mk('orgrepo', 'https://github.com/elicondigital/orgrepo.git');
+    commit(org, 'mine', '2026-12-10T10:00:00');
+    commit(org, 'teammate work', '2026-12-10T11:00:00', 'Someone Else', 's@e.x');
+    const flagged = mk('flagged', 'https://github.com/atr0t0s/flagged.git');
+    commit(flagged, 'teammate on flagged', '2026-12-11T11:00:00', 'Someone Else', 's@e.x');
+    const other = mk('other', 'https://github.com/someone/other.git');
+    commit(other, 'not mine', '2026-12-10T12:00:00', 'Someone Else', 's@e.x');
+    const res = collect({
+      root: r2, author: 'George Violaris',
+      all_authors_remotes: ['github.com/elicondigital/'],
+      named: [
+        { dir: 'orgrepo', name: 'orgrepo', org: 'elicon', public: true },
+        { dir: 'flagged', name: 'flagged', org: 'elicon', public: false, all_authors: true },
+      ],
+    }, NOW);
+    assert.equal(res.totals.commits, 3);
+    assert.ok(res.recent.some(e => e.text === 'teammate work'));
+    assert.ok(!res.recent.some(e => e.text === 'not mine'));
+    assert.ok(!JSON.stringify(res).includes('Someone'));
+  } finally { rmSync(r2, { recursive: true, force: true }); }
+});

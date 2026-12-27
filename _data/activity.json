@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-12-14T15:15:19.014Z",
-  "last_commit": "2026-12-14T17:07:34+02:00",
+  "generated_at": "2026-12-27T16:56:46.305Z",
+  "last_commit": "2026-12-27T18:31:08+02:00",
   "totals": {
-    "commits": 1030,
-    "ship_days": 44,
+    "commits": 1527,
+    "ship_days": 56,
     "peak_day": 74
   },
   "daily": {
@@ -36,7 +36,7 @@
     "2026-05-09": 2,
     "2026-05-28": 1,
     "2026-10-30": 9,
-    "2026-10-31": 5,
+    "2026-10-31": 6,
     "2026-11-02": 3,
     "2026-11-03": 37,
     "2026-11-04": 58,
@@ -49,29 +49,46 @@
     "2026-11-18": 37,
     "2026-11-19": 12,
     "2026-11-22": 51,
-    "2026-12-10": 15,
-    "2026-12-14": 20
+    "2026-12-10": 33,
+    "2026-12-14": 24,
+    "2026-12-15": 33,
+    "2026-12-16": 65,
+    "2026-12-17": 67,
+    "2026-12-18": 70,
+    "2026-12-19": 39,
+    "2026-12-20": 6,
+    "2026-12-21": 15,
+    "2026-12-22": 20,
+    "2026-12-23": 6,
+    "2026-12-25": 20,
+    "2026-12-26": 72,
+    "2026-12-27": 61
   },
   "repos": [
     {
       "name": "manychords",
       "org": "elicon",
-      "commits_30d": 102
+      "commits_30d": 1
     },
     {
       "name": "sudobang",
       "org": "elicon",
-      "commits_30d": 51
+      "commits_30d": 305
     },
     {
       "name": "elicon",
       "org": "elicon",
-      "commits_30d": 15
+      "commits_30d": 37
+    },
+    {
+      "name": "mindxm",
+      "org": "elicon",
+      "commits_30d": 151
     },
     {
       "name": "vio",
       "org": "open-source",
-      "commits_30d": 0
+      "commits_30d": 2
     },
     {
       "name": "smallwork",
@@ -81,59 +98,59 @@
     {
       "name": "obsitui",
       "org": "open-source",
-      "commits_30d": 0
+      "commits_30d": 3
     }
   ],
   "recent": [
     {
-      "date": "2026-12-10",
-      "repo": "elicon",
-      "text": "15 commits"
+      "date": "2026-12-27",
+      "repo": "mindxm",
+      "text": "61 commits"
     },
     {
-      "date": "2026-11-22",
-      "repo": "sudobang",
-      "text": "51 commits"
+      "date": "2026-12-26",
+      "repo": "mindxm",
+      "text": "72 commits"
     },
     {
-      "date": "2026-11-19",
+      "date": "2026-12-25",
+      "repo": "mindxm",
+      "text": "5 commits"
+    },
+    {
+      "date": "2026-12-25",
+      "repo": "obsitui",
+      "text": "Merge pull request #1 from elicondigital/feat/vault-agent-and-panes"
+    },
+    {
+      "date": "2026-12-25",
+      "repo": "obsitui",
+      "text": "feat: add vault agent with reviewed changes, and split panes"
+    },
+    {
+      "date": "2026-12-25",
+      "repo": "obsitui",
+      "text": "fix: prevent data loss when editing, renaming, tagging and toggling"
+    },
+    {
+      "date": "2026-12-25",
+      "repo": "vio",
+      "text": "Merge pull request #7 from elicondigital/chore/elicondigital-scope"
+    },
+    {
+      "date": "2026-12-25",
+      "repo": "vio",
+      "text": "chore!: move packages to @elicondigital scope, vio 3.0.0 and devtools 0.2.0"
+    },
+    {
+      "date": "2026-12-25",
       "repo": "manychords",
-      "text": "12 commits"
-    },
-    {
-      "date": "2026-11-18",
-      "repo": "manychords",
-      "text": "37 commits"
-    },
-    {
-      "date": "2026-11-17",
-      "repo": "manychords",
-      "text": "32 commits"
-    },
-    {
-      "date": "2026-11-14",
-      "repo": "manychords",
-      "text": "21 commits"
-    },
-    {
-      "date": "2026-11-09",
-      "repo": "elicon",
-      "text": "12 commits"
-    },
-    {
-      "date": "2026-11-07",
-      "repo": "elicon",
-      "text": "2 commits"
-    },
-    {
-      "date": "2026-11-06",
-      "repo": "elicon",
       "text": "1 commit"
     },
     {
-      "date": "2026-10-30",
-      "repo": "vio",
-      "text": "feat(cli): vio command-line tool, role:name queries, devtools reconnect"
+      "date": "2026-12-25",
+      "repo": "sudobang",
+      "text": "1 commit"
     }
   ]
 }

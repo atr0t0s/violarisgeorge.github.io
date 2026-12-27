@@ -16,7 +16,7 @@
   <div class="p-h"><span>repos · 30d</span><span>git</span></div>
   <div class="repos">
     {%- for r in act.repos %}
-    <div class="repo"><span class="d{% if r.commits_30d == 0 %} idle{% endif %}" aria-hidden="true"></span><span class="nm">{{ r.name }} <span class="org">~/{{ r.org }}</span></span><span class="m">{{ r.commits_30d }} commits</span></div>
+    <div class="repo"><span class="d{% if r.commits_30d == 0 %} idle{% endif %}" aria-hidden="true"></span><span class="nm">{{ r.name }} {% assign ro = site.data.orgs | where: "id", r.org | first %}{% if ro.url %}<a class="org org-link" href="{{ ro.url }}">~/{{ r.org }}</a>{% else %}<span class="org">~/{{ r.org }}</span>{% endif %}</span><span class="m">{{ r.commits_30d }} commits</span></div>
     {%- endfor %}
   </div>
 </div>

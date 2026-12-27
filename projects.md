@@ -10,7 +10,7 @@ lede: "What I'm building — products at Elicon and Hatchworks VC, and personal 
   {%- for o in site.data.orgs %}
   {%- assign ps = site.data.projects | where: "org", o.id %}
   <div class="org" data-org="{{ o.id }}">
-    <div class="org-h"><a class="path" href="#{{ o.id }}"><span>~/</span>{{ o.id }}</a><span class="c">{{ ps | size }} {{ o.noun }}</span></div>
+    <div class="org-h"><a class="path{% if o.url %} org-link{% endif %}" href="{% if o.url %}{{ o.url }}{% else %}#{{ o.id }}{% endif %}"><span>~/</span>{{ o.id }}</a><span class="c">{{ ps | size }} {{ o.noun }}</span></div>
     {%- for p in ps %}
     {% include console/project-card.html p=p variant="card" %}
     {%- endfor %}
@@ -21,7 +21,7 @@ lede: "What I'm building — products at Elicon and Hatchworks VC, and personal 
 <div class="page-body" markdown="1">
 
 <section class="wu" markdown="1">
-<h2 class="wu-org" id="elicon"><span>~/</span>elicon <small>Elicon</small></h2>
+<h2 class="wu-org" id="elicon"><a class="org-link" href="https://elicon.io"><span>~/</span>elicon</a> <small>Elicon</small></h2>
 
 {% for p in site.data.projects %}{% if p.org == 'elicon' %}
 <div id="{{ p.id }}" class="project-card" markdown="1">
@@ -38,7 +38,7 @@ lede: "What I'm building — products at Elicon and Hatchworks VC, and personal 
 </section>
 
 <section class="wu" markdown="1">
-<h2 class="wu-org" id="hatchworks"><span>~/</span>hatchworks <small>Hatchworks VC</small></h2>
+<h2 class="wu-org" id="hatchworks"><a class="org-link" href="https://hatchworksvc.com"><span>~/</span>hatchworks</a> <small>Hatchworks VC</small></h2>
 
 <div id="spectre" class="project-card" markdown="1">
 
@@ -87,13 +87,13 @@ I kept running into the same problem on PHP projects: bolt on an HTTP client for
 
 PHP 8.2+. MIT licensed.
 
-[Lab article](/lab/smallwork-php-ai-framework) &#183; [Website](https://smallwork.violaris.org) &#183; [GitHub](https://github.com/atr0t0s/smallwork)
+[Lab article](/lab/smallwork-php-ai-framework) &#183; [Website](https://smallwork.violaris.org) &#183; [GitHub](https://github.com/elicondigital/smallwork)
 
 </div>
 
 <div class="project-card" markdown="1">
 
-### [Vio](https://github.com/atr0t0s/vio)
+### [Vio](https://github.com/elicondigital/vio)
 
 An AI-agent-first frontend framework. Components are pure JSON data structures. State is immutable. Every mutation is observable.
 
@@ -109,13 +109,13 @@ I got tired of watching LLMs generate broken JSX, violate hook ordering rules, a
 
 ~1200 lines of TypeScript. No external dependencies.
 
-[Lab article](/lab/vio-ai-first-framework) &#183; [MCP tooling](/lab/vio-mcp-tooling) &#183; [Website](https://vio.violaris.org) &#183; [GitHub](https://github.com/atr0t0s/vio)
+[Lab article](/lab/vio-ai-first-framework) &#183; [MCP tooling](/lab/vio-mcp-tooling) &#183; [Website](https://vio.violaris.org) &#183; [GitHub](https://github.com/elicondigital/vio)
 
 </div>
 
 <div class="project-card" markdown="1">
 
-### [ObsiTUI](https://github.com/atr0t0s/obsitui)
+### [ObsiTUI](https://github.com/elicondigital/obsitui)
 
 A terminal client for Obsidian with real vim modal editing.
 
@@ -130,7 +130,7 @@ I spend my day in the terminal and my knowledge base lived in Obsidian's Electro
 
 301 tests. TypeScript.
 
-[Lab article](/lab/obsitui-vim-editor) &#183; [GitHub](https://github.com/atr0t0s/obsitui)
+[Lab article](/lab/obsitui-vim-editor) &#183; [GitHub](https://github.com/elicondigital/obsitui)
 
 </div>
 
