@@ -21,6 +21,13 @@
   url: https://mindxm.com
   domain: mindxm.com
   blurb: "Zero-knowledge, EU-sovereign practice management for psychologists, psychotherapists and clinics."
+- id: viocode-dev
+  name: Viocode.dev
+  org: elicon
+  status: building
+  url: https://viocode.dev
+  domain: viocode.dev
+  blurb: "Viocode is a hosted Agentic Development Environment for teams building with AI coding agents like Claude Code, Codex, and OpenCode. Collaborate with specialized agents in multiplayer rooms and Kanban boards, connect local runners so your code stays on your own machines, and ship safely with isolated git worktrees, review-first diffs, persistent memory, and built-in guardrails, with zero infrastructure to manage."
 - id: zeig
   name: Zeig.ai
   org: hatchworks
@@ -71,3 +78,10 @@
   repo: elicondigital/viotv-launcher
   blurb: "An ad-free Android TV launcher and a phone remote to drive it. Kotlin and Jetpack Compose, no Accessibility Service needed."
   now_blurb: "Ad-free Android TV launcher and phone remote."
+- id: viocode
+  name: Viocode
+  org: open-source
+  status: oss
+  url: https://viocode.elicon.io
+  repo: elicondigital/viocode
+  blurb: "Agentic Development Environment for orchestrating AI coding agents like Claude Code, Codex, and OpenCode across your repositories. Teams collaborate with specialized agents in multiplayer rooms and Kanban boards, backed by isolated git worktrees, review-first diffs, persistent memory, and a lightweight local CLI runner."

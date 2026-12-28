@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-12-27T18:50:59.386Z",
-  "last_commit": "2026-12-27T20:43:38+02:00",
+  "generated_at": "2026-12-28T22:07:18.572Z",
+  "last_commit": "2026-12-28T23:57:22+02:00",
   "totals": {
-    "commits": 1539,
-    "ship_days": 56,
-    "peak_day": 74
+    "commits": 1591,
+    "ship_days": 57,
+    "peak_day": 85
   },
   "daily": {
     "2026-02-11": 1,
@@ -62,7 +62,8 @@
     "2026-12-23": 6,
     "2026-12-25": 20,
     "2026-12-26": 72,
-    "2026-12-27": 73
+    "2026-12-27": 85,
+    "2026-12-28": 40
   },
   "repos": [
     {
@@ -78,12 +79,12 @@
     {
       "name": "elicon",
       "org": "elicon",
-      "commits_30d": 37
+      "commits_30d": 40
     },
     {
       "name": "mindxm",
       "org": "elicon",
-      "commits_30d": 157
+      "commits_30d": 186
     },
     {
       "name": "vio",
@@ -103,59 +104,64 @@
     {
       "name": "viotv",
       "org": "open-source",
-      "commits_30d": 4
+      "commits_30d": 12
+    },
+    {
+      "name": "viocode",
+      "org": "open-source",
+      "commits_30d": 11
     }
   ],
   "recent": [
     {
-      "date": "2026-12-27",
-      "repo": "viotv",
-      "text": "Footer: © 2026 VioTV · An Elicon Contraption"
+      "date": "2026-12-28",
+      "repo": "elicon",
+      "text": "1 commit"
     },
     {
-      "date": "2026-12-27",
-      "repo": "viotv",
-      "text": "Add Download page and APK download buttons for v2.3.0 / v1.0.2 releases"
-    },
-    {
-      "date": "2026-12-27",
-      "repo": "viotv",
-      "text": "Serve from custom domain viotv.elicon.io (base /)"
-    },
-    {
-      "date": "2026-12-27",
+      "date": "2026-12-28",
       "repo": "mindxm",
-      "text": "67 commits"
+      "text": "22 commits"
     },
     {
-      "date": "2026-12-27",
-      "repo": "viotv",
-      "text": "VioTV website: React + Vite site with launcher and remote docs"
+      "date": "2026-12-28",
+      "repo": "viocode",
+      "text": "Merge pull request #5 from elicondigital/cursor/fix-docker-runner-cwd-2a56"
     },
     {
-      "date": "2026-12-26",
-      "repo": "mindxm",
-      "text": "72 commits"
+      "date": "2026-12-28",
+      "repo": "viocode",
+      "text": "Fix Docker runner jobs that spawn with a missing /app cwd"
     },
     {
-      "date": "2026-12-25",
-      "repo": "mindxm",
-      "text": "5 commits"
+      "date": "2026-12-28",
+      "repo": "viocode",
+      "text": "Merge pull request #4 from elicondigital/cursor/replace-electron-runner-99f7"
     },
     {
-      "date": "2026-12-25",
-      "repo": "obsitui",
-      "text": "Merge pull request #1 from elicondigital/feat/vault-agent-and-panes"
+      "date": "2026-12-28",
+      "repo": "viocode",
+      "text": "Replace the Electron shell with a local CLI runner daemon"
     },
     {
-      "date": "2026-12-25",
-      "repo": "obsitui",
-      "text": "feat: add vault agent with reviewed changes, and split panes"
+      "date": "2026-12-28",
+      "repo": "viocode",
+      "text": "Merge pull request #3 from elicondigital/cursor/milestone-3-git-jira-auth-7a09"
     },
     {
-      "date": "2026-12-25",
-      "repo": "obsitui",
-      "text": "fix: prevent data loss when editing, renaming, tagging and toggling"
+      "date": "2026-12-28",
+      "repo": "viocode",
+      "text": "Implement Milestone 3 GitHub/Bitbucket, Jira sync, and auth"
+    },
+    {
+      "date": "2026-12-28",
+      "repo": "viocode",
+      "text": "Merge pull request #2 from elicondigital/cursor/milestone-2-factory-45b5"
+    },
+    {
+      "date": "2026-12-28",
+      "repo": "viocode",
+      "text": "Implement Milestone 2 factory, providers, memory, and desktop shell"
     }
   ]
 }

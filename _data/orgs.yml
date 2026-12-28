@@ -1,13 +1,13 @@
 # Display order and labels for project groups.
-- id: elicon
-  label: Elicon
-  path: "~/elicon"
-  url: https://elicon.io
-  noun: running
 - id: hatchworks
   label: Hatchworks VC
   path: "~/hatchworks"
   url: https://hatchworksvc.com
+  noun: running
+- id: elicon
+  label: Elicon
+  path: "~/elicon"
+  url: https://elicon.io
   noun: running
 - id: open-source
   label: Open Source

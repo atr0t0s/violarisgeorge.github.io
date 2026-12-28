@@ -2,7 +2,7 @@
 layout: default
 title: Projects
 wide: true
-lede: "What I'm building — products at Elicon and Hatchworks VC, and personal open source."
+lede: "What I'm building — products at Hatchworks VC and Elicon, and personal open source."
 ---
 
 <div class="sec-h"><span><b>ps aux</b> · projects</span><span>{{ site.data.projects | size }} processes · {{ site.data.orgs | size }} orgs</span></div>
@@ -19,23 +19,6 @@ lede: "What I'm building — products at Elicon and Hatchworks VC, and personal 
 </section>
 
 <div class="page-body" markdown="1">
-
-<section class="wu" markdown="1">
-<h2 class="wu-org" id="elicon"><a class="org-link" href="https://elicon.io"><span>~/</span>elicon</a> <small>Elicon</small></h2>
-
-{% for p in site.data.projects %}{% if p.org == 'elicon' %}
-<div id="{{ p.id }}" class="project-card" markdown="1">
-
-### [{{ p.name }}]({{ p.url }})
-
-{{ p.blurb }}
-
-[Website]({{ p.url }})
-
-</div>
-{% endif %}{% endfor %}
-
-</section>
 
 <section class="wu" markdown="1">
 <h2 class="wu-org" id="hatchworks"><a class="org-link" href="https://hatchworksvc.com"><span>~/</span>hatchworks</a> <small>Hatchworks VC</small></h2>
@@ -63,6 +46,23 @@ Financial analysis through conversation using multiple LLMs and vision AI.
 **The approach:** Multi-model pipeline — TypeScript API layer for real-time WebSockets and type safety, Python backend for LLM orchestration and the ML toolkit, connected via gRPC. Vision AI for chart analysis.
 
 </div>
+
+</section>
+
+<section class="wu" markdown="1">
+<h2 class="wu-org" id="elicon"><a class="org-link" href="https://elicon.io"><span>~/</span>elicon</a> <small>Elicon</small></h2>
+
+{% for p in site.data.projects %}{% if p.org == 'elicon' %}
+<div id="{{ p.id }}" class="project-card" markdown="1">
+
+### [{{ p.name }}]({{ p.url }})
+
+{{ p.blurb }}
+
+[Website]({{ p.url }})
+
+</div>
+{% endif %}{% endfor %}
 
 </section>
 
@@ -149,6 +149,16 @@ An ad-free home screen for Android TV and Google TV, plus a phone remote to driv
 Kotlin and Jetpack Compose. MIT licensed.
 
 [Website](https://viotv.elicon.io) &#183; [Launcher on GitHub](https://github.com/elicondigital/viotv-launcher) &#183; [Remote on GitHub](https://github.com/elicondigital/viotv-remote)
+
+</div>
+
+<div class="project-card" markdown="1">
+
+### [Viocode](https://viocode.elicon.io)
+
+Agentic Development Environment for orchestrating AI coding agents like Claude Code, Codex, and OpenCode across your repositories. Teams collaborate with specialized agents in multiplayer rooms and Kanban boards, backed by isolated git worktrees, review-first diffs, persistent memory, and a lightweight local CLI runner.
+
+[Website](https://viocode.elicon.io) &#183; [GitHub](https://github.com/elicondigital/viocode)
 
 </div>
 

@@ -53,6 +53,12 @@
       "name": "viotv",
       "org": "open-source",
       "public": true
+    },
+    {
+      "dir": "viocode",
+      "name": "viocode",
+      "org": "open-source",
+      "public": true
     }
   ],
   "public_names": [
